@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代拜成果｜跟著Iris泰國寺在必行</title>
+<meta property="og:title" content="代拜成果｜跟著Iris泰國寺在必行">
+<meta property="og:description" content="輸入西元生日＋手機末 4 碼，看你的照片影片">
+<style>
+  :root { --gold:#b8862f; --ink:#2b2420; --muted:#7a6f66; --bg:#faf6ef; --line:#eadfcd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.7; }
+  main { max-width:520px; margin:0 auto; padding:32px 20px 60px; text-align:center; }
+  .brand { color:var(--gold); font-size:14px; letter-spacing:.08em; margin:0 0 6px; }
+  h1 { font-size:24px; margin:0 0 10px; }
+  p { margin:0 0 14px; }
+  .btn { display:block; width:100%; padding:14px; border-radius:12px; background:var(--gold); color:#fff; font-size:18px; font-weight:700; text-decoration:none; border:0; margin:18px 0 10px; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--gold); border:1px solid var(--gold); font-size:16px; font-weight:600; }
+  .steps { text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:18px 0; }
+  .steps b { color:var(--gold); }
+  .small { color:var(--muted); font-size:13px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">跟著Iris泰國寺在必行</p>
+  <h1>代拜成果</h1>
+  <p id="msg">正在幫你打開…</p>
+
+  <div id="help" class="hide">
+    <p>在 IG／臉書／LINE 裡面打開會是空白，<br>請改用手機的瀏覽器打開 👇</p>
+    <a id="go" class="btn" href="#">用瀏覽器打開</a>
+    <div class="steps">
+      <p><b>按了沒反應的話：</b></p>
+      <p>1. 按畫面<b>右上角「⋯」</b>（或右下角）</p>
+      <p>2. 選<b>「在瀏覽器中開啟」</b>或「以外部瀏覽器開啟」</p>
+      <p style="margin:0">3. 打開後點你參加的那一場，輸入西元生日＋手機末 4 碼</p>
+    </div>
+    <button id="copy" class="btn ghost" type="button">複製網址（貼到 Safari／Chrome）</button>
+    <p id="copied" class="small"></p>
+    <p class="small"><a id="here" href="#" style="color:var(--muted)">直接在這裡打開（可能會空白）</a></p>
+  </div>
+  <p class="small">有問題直接私訊官方 LINE @thaiwhat</p>
+</main>
+<script>
+(function () {
+  var BASE = 'https://script.google.com/macros/s/AKfycbyR-zoBoiDOzkrPSjsU3zu2oycnmoVctQSlh1SHSSvEwi0xCqJ-I6lhWLQmqI9I1R4/exec';
+  var params = new URLSearchParams(location.search);
+  var r = params.get('r');
+  var target = BASE + (r && /^[\w-]+$/.test(r) ? '?r=' + encodeURIComponent(r) : '');
+
+  var test = params.get('test');                                        // 測試用：?test=ios / android / line，不會自動跳
+  var ua = test === 'ios' ? 'iPhone Instagram' : test === 'android' ? 'Android Instagram' : test === 'line' ? 'iPhone Line/14' : (navigator.userAgent || '');
+  var isLine = /Line\//i.test(ua);
+  var isInApp = isLine || /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FBSS|Messenger|Threads|Barcelona/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var external = target;
+  if (isInApp && isIOS) external = 'x-safari-' + target;               // iOS 17 以上：跳 Safari
+  else if (isInApp && isAndroid) {                                      // Android：跳 Chrome
+    external = 'intent://' + target.replace(/^https:\/\//, '') +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+  }
+
+  document.getElementById('go').href = external;
+  document.getElementById('here').href = target;
+  document.getElementById('copy').onclick = function () {
+    var done = function () { document.getElementById('copied').textContent = '已複製，打開 Safari 或 Chrome 貼上就好'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(target).then(done, function () { prompt('長按複製這個網址：', target); });
+    } else { prompt('長按複製這個網址：', target); }
+  };
+
+  function showHelp() {
+    document.getElementById('msg').classList.add('hide');
+    document.getElementById('help').classList.remove('hide');
+  }
+
+  if (!isInApp) { location.replace(target); return; }                   // 一般瀏覽器：直接過去
+
+  if (test) { showHelp(); return; }
+
+  if (isLine && params.get('openExternalBrowser') !== '1') {            // LINE：加參數，LINE 會自己用外部瀏覽器開
+    params.set('openExternalBrowser', '1');
+    location.replace(location.pathname + '?' + params.toString());
+    setTimeout(showHelp, 1500);
+    return;
+  }
+
+  showHelp();
+  if (isIOS || isAndroid) location.href = external;                     // 自動試一次；被擋就留在說明畫面
+})();
+</script>
+</body>
+</html>
