@@ -4,108 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>代拜成果｜跟著Iris泰國寺在必行</title>
-<meta property="og:title" content="代拜成果｜跟著Iris泰國寺在必行">
-<meta property="og:description" content="輸入西元生日＋手機末 4 碼，看你的照片影片">
-<style>
-  :root { --gold:#b8862f; --ink:#2b2420; --muted:#7a6f66; --bg:#faf6ef; --line:#eadfcd; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.7; }
-  main { max-width:520px; margin:0 auto; padding:28px 20px 60px; text-align:center; }
-  .brand { color:var(--gold); font-size:14px; letter-spacing:.08em; margin:0 0 6px; }
-  h1 { font-size:24px; margin:0 0 8px; }
-  p { margin:0 0 12px; }
-  .btn { display:block; width:100%; padding:16px; border-radius:12px; background:var(--gold); color:#fff; font-size:20px; font-weight:700; text-decoration:none; border:0; margin:16px 0 8px; cursor:pointer; }
-  .btn.done { background:#3f7d4e; }
-  .url { font-size:18px; font-weight:700; color:var(--ink); letter-spacing:.02em; margin:0 0 14px; word-break:break-all; }
-  .steps { text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:14px 0; font-size:17px; }
-  .steps p:last-child { margin:0; }
-  .steps b { color:var(--gold); }
-  .num { display:inline-block; width:26px; height:26px; line-height:26px; border-radius:50%; background:var(--gold); color:#fff; text-align:center; font-size:15px; font-weight:700; margin-right:8px; }
-  .small { color:var(--muted); font-size:13px; }
-  .small a { color:var(--muted); }
-  .hide { display:none; }
-</style>
+<!-- 舊網址 itsirislin.github.io → 新網址 thaiwhat.github.io（2026-12-16）。帶著 ?r=場次 一起轉 -->
+<script>location.replace('https://thaiwhat.github.io/' + location.search);</script>
+<meta http-equiv="refresh" content="0; url=https://thaiwhat.github.io/">
 </head>
-<body>
-<main>
-  <p class="brand">跟著Iris泰國寺在必行</p>
-  <h1>代拜成果</h1>
-  <p id="msg">正在幫你打開…</p>
-
-  <div id="help" class="hide">
-    <p>在 IG／臉書／LINE 裡面打開會是空白，<br>請照下面 3 步，用 <b class="br">Safari</b> 打開 👇</p>
-    <button id="copy" class="btn" type="button">① 複製網址</button>
-    <p class="url" id="url"></p>
-    <div class="steps">
-      <p><span class="num">1</span>按上面的<b>「複製網址」</b></p>
-      <p><span class="num">2</span>打開手機的 <b class="br">Safari</b></p>
-      <p><span class="num">3</span>在最上面的網址列<b>長按 →「貼上並前往」</b></p>
-    </div>
-    <p>打開後點你參加的那一場，<br>輸入西元生日＋手機末 4 碼就能看到 🙏</p>
-    <p class="small">也可以按右上角「⋯」→「在瀏覽器中開啟」</p>
-    <p class="small" id="androidRow"><a id="go" href="#">Android 手機：按這裡直接用 Chrome 打開</a></p>
-    <p class="small"><a id="here" href="#">直接在這裡打開（可能會空白）</a></p>
-  </div>
-  <p class="small">有問題直接私訊官方 LINE @thaiwhat</p>
-</main>
-<script>
-(function () {
-  var BASE = 'https://script.google.com/macros/s/AKfycbyR-zoBoiDOzkrPSjsU3zu2oycnmoVctQSlh1SHSSvEwi0xCqJ-I6lhWLQmqI9I1R4/exec';
-  var HOME = 'https://itsirislin.github.io/';
-  var params = new URLSearchParams(location.search);
-  var r = params.get('r');
-  var okR = r && /^[\w-]+$/.test(r);
-  var target = BASE + (okR ? '?r=' + encodeURIComponent(r) : '');
-  var share = HOME + (okR ? '?r=' + encodeURIComponent(r) : '');      // 給客人複製的：短、在瀏覽器會自動轉過去
-
-  var test = params.get('test');                                        // 測試用：?test=ios / android / line，不會自動跳
-  var ua = test === 'ios' ? 'iPhone Instagram' : test === 'android' ? 'Android Instagram' : test === 'line' ? 'iPhone Line/14' : (navigator.userAgent || '');
-  var isLine = /Line\//i.test(ua);
-  var isInApp = isLine || /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FBSS|Messenger|Threads|Barcelona/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-
-  var browserName = isAndroid ? 'Chrome' : 'Safari';
-  Array.prototype.forEach.call(document.querySelectorAll('.br'), function (e) { e.textContent = browserName; });
-  document.getElementById('url').textContent = share.replace(/^https:\/\//, '').replace(/\/$/, '');
-  document.getElementById('here').href = target;
-  var intent = 'intent://' + target.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-  document.getElementById('go').href = intent;
-  if (!isAndroid) document.getElementById('androidRow').classList.add('hide');
-
-  var copyBtn = document.getElementById('copy');
-  function copied() { copyBtn.textContent = '✅ 已複製，去 ' + browserName + ' 貼上'; copyBtn.classList.add('done'); }
-  function fallbackCopy() {
-    var t = document.createElement('textarea');
-    t.value = share; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select(); t.setSelectionRange(0, 9999);
-    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(t);
-    if (ok) copied(); else prompt('長按複製這個網址：', share);
-  }
-  copyBtn.onclick = function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(share).then(copied, fallbackCopy);
-    else fallbackCopy();
-  };
-
-  function showHelp() {
-    document.getElementById('msg').classList.add('hide');
-    document.getElementById('help').classList.remove('hide');
-  }
-
-  if (!isInApp) { location.replace(target); return; }                   // 一般瀏覽器：直接過去
-  if (test) { showHelp(); return; }
-
-  if (isLine && params.get('openExternalBrowser') !== '1') {            // LINE：加參數，LINE 會自己用外部瀏覽器開
-    params.set('openExternalBrowser', '1');
-    location.replace(location.pathname + '?' + params.toString());
-    setTimeout(showHelp, 1500);
-    return;
-  }
-
-  showHelp();
-  if (isAndroid) location.href = intent;                                // Android 試一次自動跳 Chrome；iPhone 的 IG 會擋，不試
-})();
-</script>
+<body style="font-family:sans-serif;text-align:center;padding:40px 20px">
+<p>成果頁搬家了，正在幫你打開…</p>
+<p><a href="https://thaiwhat.github.io/">沒有自動打開請按這裡</a></p>
 </body>
 </html>
